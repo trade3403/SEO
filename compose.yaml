@@ -14,6 +14,11 @@ services:
       retries: 15
   api:
     build: ./backend
+    environment:
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}
+      POSTGRES_HOST: db
+      POSTGRES_SSLMODE: disable
+      SEO_LOCAL_DEV: '1'
     depends_on:
       db:
         condition: service_healthy
