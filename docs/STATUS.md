@@ -1,16 +1,15 @@
 # 项目状态与交接
 
-更新：2026-12-24（规划基线）
+更新：2026-12-24
 
-- 仓库：trade3403/SEO，默认分支 main。
-- 当前阶段：文档初始化；V0.1 尚未开始。
-- 当前研发分支：待开始 A01 时建立独立分支。
-- 已完成：产品需求、技术架构、阶段路线与研发规范的规划；无功能实现。
-- 代码 CI：尚未建立、尚未运行，不存在成功测试结果。
-- 下一任务：V0.1 A01 工程骨架，按照 [研发路线](ROADMAP.md) 的验收要求推进。
-- 待验证：外部平台 API 资格、授权、采集限制与成本；BrowseAI 可复用能力；服务器资源和实际并发；自站正式域名及 GSC 授权。
-- 决策：管理端 React + TypeScript + Ant Design + Pro Components，后端 Go、PostgreSQL，浏览器 Chrome/Chromium + Playwright + noVNC，开始采用模块化单体及独立 Worker。
+- 仓库 trade3403/SEO；main 未合并研发代码。
+- A01 已通过：Commit ae52bf9fae28f93753df0a73a01e8bc83e570c15，PR #1（未合并）。
+- Push CI [51591422187](https://github.com/trade3403/SEO/actions/runs/51591422187)：backend 159457462269、frontend 159457462676、compose 159457462843 均 success。
+- PR CI [51591439490](https://github.com/trade3403/SEO/actions/runs/51591439490)：backend 159457520584、frontend 159457520430、compose 159457520048 均 success。
+- A02 当前研发分支 feat/v0.1-a02-auth，基于已通过的 A01；认证代码候选，等待 CI，不标为成功。
+- A02 待验收：CLI 一次性初始化、PostgreSQL 持久化、bcrypt、opaque Bearer token 哈希及过期/注销、全局管理员/项目成员授权、登录前端、真实 Compose auth smoke。
+- A03 需在 A02 CI 成功后才开始：项目/站点/种子词 CRUD、真实项目外键和业务访问控制。A02 project_key 仅预留授权命名空间，尚未创建实际项目。
+- 仍待补齐：依赖锁文件（go.sum 与 npm lockfile）；外部数据源授权、容量验证；生产不部署。
 
 ## 交接 Prompt
-
-接管 trade3403/SEO（GitHub 账户 trade3403）。阅读 README、AGENTS.md 及 docs/ 下文档，检查最新分支、Commit 和 CI 真实状态，按 ROADMAP 当前阶段开展研发；先解决失败或在途任务再推进，CI 成功才写入 STATUS 和验收记录。前端 React + Ant Design，不使用 Vue；多站点自托管；采集官方 API 优先，浏览器仅在合法授权和允许的场景使用；不得绕过访问限制，不擅自发布生产、购买付费服务、修改其他仓库。A01 从工程骨架开始，按实际证据记录结果。全部阶段完成即停止。
+接管 trade3403/SEO，账户 trade3403，读取 README、AGENTS.md 和 docs。检查 feat/v0.1-a02-auth 最新 HEAD、PR 和 Push/PR CI Job；若失败修复，若运行中勿重复，若成功登记实际 CI 再继续 A03。React + Ant Design、Go、PostgreSQL；仅免费标准 Linux Runner，禁止合并 main、生产部署或购买服务。每阶段通过 CI 后记录证据。
